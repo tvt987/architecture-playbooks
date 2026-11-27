@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tvt987.github.io/architecture-playbooks/sitemap.xml
