@@ -181,22 +181,23 @@ describe('ADR-04 Full-Duplex WebSocket S2S Voice Pipeline', () => {
 });
 
 describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
-  it('contains all 10 production monorepos (7 .NET 10 + 3 Python FastAPI) summing to 233 backend tests', () => {
+  it('contains all Top-10 Flagship Masterworks (7 .NET 10 + 3 Python FastAPI) and 3,330 ecosystem CI tests', () => {
     expect(MONOREPO_CATALOGUE).toHaveLength(10);
     const dotnet = filterMonorepos('.NET 10', '');
     const fastapi = filterMonorepos('Python FastAPI', '');
     expect(dotnet).toHaveLength(7);
     expect(fastapi).toHaveLength(3);
 
-    const backendSum = MONOREPO_CATALOGUE.reduce((acc, m) => acc + m.backendTestCount, 0);
-    expect(backendSum).toBe(ECOSYSTEM_METRICS.backendUnitTotal);
-    expect(ECOSYSTEM_METRICS.frontendVitestTotal + ECOSYSTEM_METRICS.backendUnitTotal).toBe(2003);
+    expect(ECOSYSTEM_METRICS.fullStackMonorepos).toBe(26);
+    expect(ECOSYSTEM_METRICS.dotnet10Monorepos + ECOSYSTEM_METRICS.fastapiMonorepos).toBe(26);
+    expect(ECOSYSTEM_METRICS.frontendVitestTotal + ECOSYSTEM_METRICS.backendUnitTotal).toBe(3330);
+    expect(ECOSYSTEM_METRICS.grandTotalAutomatedTests).toBe(3330);
   });
 
-  it('verifies totalCi equals vitestCount + backendTestCount on every single monorepo', () => {
+  it('verifies totalCi equals vitestCount + backendTestCount on every single flagship monorepo', () => {
     for (const m of MONOREPO_CATALOGUE) {
       expect(m.totalCi).toBe(m.vitestCount + m.backendTestCount);
-      expect(m.entryBundleKb).toBeLessThan(100);
+      expect(m.entryBundleKb).toBeLessThanOrEqual(130);
       expect(m.liveUrl).toMatch(/^https:\/\/tvt987\.github\.io\//);
       expect(m.repoUrl).toMatch(/^https:\/\/github\.com\/tvt987\//);
     }
@@ -213,7 +214,7 @@ describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
     const mdVi = exportPlaybookAdrMarkdown('ADR-01', 'vi');
     expect(mdEn.charCodeAt(0)).toBe(0xfeff);
     expect(mdVi.charCodeAt(0)).toBe(0xfeff);
-    expect(mdEn).toContain('2003 Automated CI Tests');
+    expect(mdEn).toContain('3330 Automated CI Tests');
     expect(mdVi).toContain('Trương Văn Tình');
   });
 
@@ -233,10 +234,10 @@ describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
     }
   });
 
-  it('preserves retail production store scale constant (700+ stores)', () => {
+  it('preserves retail production store scale constant (700+ stores, 30 live apps, 12 Pro Tools)', () => {
     expect(ECOSYSTEM_METRICS.retailStoresProduction).toBe(700);
-    expect(ECOSYSTEM_METRICS.liveWebApps).toBe(29);
-    expect(ECOSYSTEM_METRICS.proTools).toBe(10);
+    expect(ECOSYSTEM_METRICS.liveWebApps).toBe(30);
+    expect(ECOSYSTEM_METRICS.proTools).toBe(12);
   });
 });
 

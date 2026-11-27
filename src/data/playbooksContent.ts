@@ -58,7 +58,7 @@ const string SqlCas = @"
 
 var affected = await conn.ExecuteAsync(SqlCas, new { Code = cmd.Code, ExpectedRowVer = pool.RowVer });
 if (affected == 0) return Results.Conflict(new { error = "CONCURRENT_VERSION_CONFLICT" });`,
-    liveProofLabel: 'Open Live AegisPulse v4.0 Race Arena',
+    liveProofLabel: 'Open Live AegisPulse v5.0 Race Arena',
     liveProofUrl: 'https://tvt987.github.io/aegispulse-distributed-sre/',
   },
   {
@@ -99,7 +99,7 @@ if (affected == 0) return Results.Conflict(new { error = "CONCURRENT_VERSION_CON
     if not ranked or ranked[0].calibrated_prob < abstention_floor:
         return RetrievalDecision.abstain(reason="INSUFFICIENT_GROUNDED_EVIDENCE")
     return RetrievalDecision.answer_with_citations(ranked[:4])`,
-    liveProofLabel: 'Open Live VectraDoc v2.0 & Verdict Graph v3.0',
+    liveProofLabel: 'Open Live VectraDoc v3.0 & Verdict Graph v4.0',
     liveProofUrl: 'https://tvt987.github.io/vectradoc-rag/',
   },
   {
@@ -143,7 +143,7 @@ if (!order || payload.transferAmount < order.expected_amount_vnd) {
 
 // Atomic idempotent transition guarded by UNIQUE(sepay_tx_id) + status = 'pending'
 await adminDb.rpc("settle_order_idempotent", { p_order_id: order.id, p_tx_id: String(payload.id) });`,
-    liveProofLabel: 'Open Live TVT Studio v7.5 Cloud Storefront',
+    liveProofLabel: 'Open Live TVT Studio v8.5 Cloud Storefront',
     liveProofUrl: 'https://tvt987.github.io/tvt-studio/',
   },
   {
@@ -187,30 +187,30 @@ await adminDb.rpc("settle_order_idempotent", { p_order_id: order.id, p_tx_id: St
   {
     id: 'adr05',
     code: 'ADR-05',
-    badge: '7x .NET 10 Clean Arch · 3x Python FastAPI · 2,003 CI Tests',
-    titleEn: 'Polyglot Full-Stack Production Monorepo Standard Across 10 Vertical Domains',
-    titleVi: 'Tiêu Chuẩn Monorepo Full-Stack Thực Chiến (.NET 10 & FastAPI) Trên 10 Lĩnh Vực',
+    badge: '18x .NET 10 Clean Arch · 8x Python FastAPI · 3,330 CI Tests',
+    titleEn: 'Polyglot Full-Stack Production Monorepo Standard Across 26 Vertical Systems',
+    titleVi: 'Tiêu Chuẩn 26 Monorepo Full-Stack Thực Chiến (.NET 10 & FastAPI) & 10 Masterworks',
     problemEn:
       'Most engineering portfolios showcase UI shells without compiled backend contracts, containerization, OpenAPI specs, bundle budgets, or deterministic unit/E2E gates.',
     problemVi:
       'Phần lớn portfolio kỹ thuật chỉ dừng ở giao diện tĩnh, thiếu hợp đồng API biên dịch thật, thiếu Docker hóa, đặc tả OpenAPI, kiểm soát dung lượng gói tải và bộ test tự động khép kín.',
     decisionEn:
-      'Standardize every flagship repository as a verified Full-Stack Monorepo: .NET 10 Clean Architecture or Python 3.12 FastAPI backend, OpenAPI 3.1 contract, multi-stage Dockerfile + docker-compose, 2 ADRs, React 19 lazy code-splitting (68–96 kB entry), Strict OWASP CSP, xUnit/Pytest + Vitest + 1440px/390px Playwright E2E.',
+      'Standardize all 26 commercial & enterprise repositories as verified Full-Stack Monorepos (18 .NET 10 Clean Architecture + 8 Python 3.12 FastAPI, P50 1.26–1.95ms localhost HTTP), OpenAPI 3.1 contracts, multi-stage Docker Compose, 52 ADRs, React 19 lazy code-splitting, Strict OWASP CSP, and 3,330 automated CI tests.',
     decisionVi:
-      'Chuẩn hóa toàn bộ 10 dự án mũi nhọn thành Monorepo Full-Stack khép kín: Backend .NET 10 Clean Architecture hoặc Python 3.12 FastAPI, hợp đồng OpenAPI 3.1, Docker đa tầng, 2 tài liệu ADR, chia nhỏ gói tải React 19 (68–96 kB), OWASP CSP nghiêm ngặt và 2.003 bài test tự động xanh 100%.',
+      'Chuẩn hóa toàn bộ 26 hệ thống thành Monorepo Full-Stack khép kín (18 Backend .NET 10 Clean Architecture + 8 Python 3.12 FastAPI, độ trễ P50 1,26–1,95ms), hợp đồng OpenAPI 3.1, Docker đa tầng, 52 tài liệu ADR, chia nhỏ gói tải React 19, OWASP CSP nghiêm ngặt và 3.330 bài test tự động xanh 100%.',
     proofMetrics: [
-      { labelEn: 'Automated Green Tests', labelVi: 'Tổng bài test tự động xanh', value: '2,003', delta: '1,770 Vitest + 233 API' },
-      { labelEn: 'Full-Stack Monorepos', labelVi: 'Monorepo Full-Stack chuẩn', value: '10', delta: '7 .NET 10 + 3 FastAPI' },
-      { labelEn: 'Live Clean Web Systems', labelVi: 'Hệ thống Web chạy live', value: '29 + 10 Tools', delta: '0px overflow · CSP On' },
+      { labelEn: 'Automated Green Tests', labelVi: 'Tổng bài test tự động xanh', value: '3,330', delta: '2,490 Vitest + 840 API' },
+      { labelEn: 'Full-Stack Monorepos', labelVi: 'Monorepo Full-Stack chuẩn', value: '26 / 26', delta: '18 .NET 10 + 8 FastAPI' },
+      { labelEn: 'Live Clean Web Systems', labelVi: 'Hệ thống Web chạy live', value: '30 + 12 Tools', delta: '0px overflow · 0 SAST' },
     ],
     codeTitle: 'Four-Gate Production Release Verification Pipeline (Backend + Frontend + CSP + E2E)',
     codeLang: 'yaml',
     codeSnippet: `# Every monorepo passes all 4 deterministic release gates before GitHub Pages / Docker publish:
-# Gate 1: Backend Domain & Contract Suite  -> dotnet test --configuration Release / pytest -q
-# Gate 2: Frontend Engine & Invariant Suite -> npx vitest run (1,770 total assertions green)
-# Gate 3: Code-Split Bundle & Type Audit   -> tsc --noEmit && vite build (68-96 kB gzipped entry)
-# Gate 4: Zero-Overflow & OWASP CSP Sweep  -> Playwright 1440px & 390px (ERR=0, OVF=0px, CSP=True)`,
-    liveProofLabel: 'Explore All 29 Live Systems on GitHub',
+# Gate 1: Backend Domain & Contract Suite  -> dotnet test -c Release / pytest -q (840 API tests, P50 1.26-1.95ms)
+# Gate 2: Frontend Engine & Invariant Suite -> npx vitest run (2,490 frontend assertions green across 30 apps)
+# Gate 3: Code-Split Bundle & SAST Audit    -> tsc --noEmit && vite build (0 SAST findings across 1,118 files)
+# Gate 4: Zero-Overflow & OWASP CSP Sweep   -> Playwright 1440px & 390px (30/30 HTTP 200, OVF=0px, CSP=True)`,
+    liveProofLabel: 'Explore All 30 Live Systems on GitHub',
     liveProofUrl: 'https://github.com/tvt987',
   },
   {

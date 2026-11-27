@@ -191,7 +191,7 @@ export const App: React.FC = () => {
               rel="noreferrer"
               className="rounded-md border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500"
             >
-              Portfolio v10.0
+              Portfolio v11.5
             </a>
             <a
               href="https://github.com/tvt987"
@@ -211,7 +211,7 @@ export const App: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-cyan-300">
             <span>CON CUNG 700+ RETAIL STORES</span>
             <span className="text-slate-600">•</span>
-            <span>7x .NET 10 + 3x PYTHON FASTAPI MONOREPOS</span>
+            <span>18x .NET 10 + 8x PYTHON FASTAPI MONOREPOS</span>
             <span className="text-slate-600">•</span>
             <span>US / EU / APAC B2B OVERLAP READY</span>
           </div>
@@ -224,8 +224,8 @@ export const App: React.FC = () => {
 
           <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-base">
             {lang === 'en'
-              ? 'Instead of static resume claims, explore interactive engineering trade-offs, failure modes, and production code distilled from 3+ years of commercial delivery (Con Cung 700+ retail stores since Nov 2023; FPT internship Sep 2023) and 29 live systems backed by 2,003 automated tests.'
-              : 'Thay vì những dòng liệt kê công nghệ tĩnh trên CV, trang này mở toàn bộ bài toán đánh đổi kiến trúc, kịch bản lỗi thực tế và mã nguồn thực chiến đúc kết từ hơn 3 năm phát triển phần mềm thương mại (Con Cưng 700+ siêu thị, FPT Software) cùng 29 hệ thống live với 2.003 bài test tự động.'}
+              ? 'Instead of static resume claims, explore interactive engineering trade-offs, failure modes, and production code distilled from 3+ years of commercial delivery (Con Cung 700+ retail stores since Nov 2023; FPT internship Sep 2023) and 30 live systems + 26 full-stack monorepos backed by 3,330 automated CI tests.'
+              : 'Thay vì những dòng liệt kê công nghệ tĩnh trên CV, trang này mở toàn bộ bài toán đánh đổi kiến trúc, kịch bản lỗi thực tế và mã nguồn thực chiến đúc kết từ hơn 3 năm phát triển phần mềm thương mại (Con Cưng 700+ siêu thị, FPT Software) cùng 30 hệ thống live và 26 monorepo với 3.330 bài test tự động.'}
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -242,7 +242,7 @@ export const App: React.FC = () => {
                 {ECOSYSTEM_METRICS.fullStackMonorepos} Monorepos
               </div>
               <div className="mt-0.5 text-xs text-slate-400">
-                {lang === 'en' ? '7 .NET 10 Clean Arch · 3 FastAPI' : '7 .NET 10 Clean Arch · 3 FastAPI'}
+                {lang === 'en' ? '18 .NET 10 Clean Arch · 8 FastAPI' : '18 .NET 10 Clean Arch · 8 FastAPI'}
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
@@ -250,7 +250,7 @@ export const App: React.FC = () => {
                 {ECOSYSTEM_METRICS.grandTotalAutomatedTests.toLocaleString()}
               </div>
               <div className="mt-0.5 text-xs text-slate-400">
-                {lang === 'en' ? '1,770 Vitest + 233 xUnit/Pytest' : '1.770 Vitest + 233 xUnit/Pytest'}
+                {lang === 'en' ? '2,490 Vitest + 840 xUnit/Pytest' : '2.490 Vitest + 840 xUnit/Pytest'}
               </div>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
@@ -990,7 +990,7 @@ export const App: React.FC = () => {
                   rel="noreferrer"
                   className="hover:text-cyan-300"
                 >
-                  TVT Studio v7.5
+                  TVT Studio v8.5
                 </a>
               </div>
             </div>
