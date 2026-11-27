@@ -577,3 +577,78 @@ export function exportPlaybookAdrMarkdown(playbookCode: string, lang: 'en' | 'vi
     `## Verified 10 Full-Stack Production Monorepos\n\n| System | Backend | Domain | CI Tests | Entry Chunk | Live URL |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n${tableRows}\n`
   );
 }
+
+export type ClientRegion = 'us_est' | 'us_pst' | 'eu_cet' | 'apac_au_sg';
+export type EngagementModel = 'milestone_sprint' | 'dedicated_retainer' | 'fractional_advisory';
+
+export interface B2BDeliveryPlan {
+  region: ClientRegion;
+  model: EngagementModel;
+  liveSyncWindowIct: string;
+  liveSyncWindowClient: string;
+  dailyOverlapHours: number;
+  firstPrototypeDays: number;
+  estimatedDeliveryDays: number;
+  weeklyCapacityHours: number;
+  employerTaxOverheadUsd: number;
+  invoicingRails: string;
+  summaryEn: string;
+  summaryVi: string;
+}
+
+export function simulateB2BContractDelivery(
+  region: ClientRegion,
+  model: EngagementModel,
+  moduleCount: number,
+): B2BDeliveryPlan {
+  const modules = Math.max(1, Math.min(8, Math.round(moduleCount)));
+
+  const regionMap: Record<
+    ClientRegion,
+    { ict: string; client: string; overlap: number }
+  > = {
+    us_est: {
+      ict: '19:30 – 24:00 ICT (UTC+7)',
+      client: '07:30 – 12:00 EST (UTC-5)',
+      overlap: 4.5,
+    },
+    us_pst: {
+      ict: '06:00 – 10:30 ICT (UTC+7)',
+      client: '14:00 – 18:30 PST (UTC-8)',
+      overlap: 4.5,
+    },
+    eu_cet: {
+      ict: '14:00 – 22:00 ICT (UTC+7)',
+      client: '08:00 – 16:00 CET (UTC+1)',
+      overlap: 8.0,
+    },
+    apac_au_sg: {
+      ict: '08:00 – 17:30 ICT (UTC+7)',
+      client: '11:00 – 20:30 AEST / 09:00 – 18:30 SGT',
+      overlap: 8.5,
+    },
+  };
+
+  const r = regionMap[region];
+  const weeklyHours =
+    model === 'dedicated_retainer' ? 40 : model === 'milestone_sprint' ? 35 : 20;
+  const protoDays = model === 'fractional_advisory' ? 4 : Math.min(5, 2 + Math.ceil(modules * 0.5));
+  const velocityPerMod =
+    model === 'dedicated_retainer' ? 3.2 : model === 'milestone_sprint' ? 3.5 : 5.0;
+  const estDays = Math.max(protoDays + 2, Math.round(3 + modules * velocityPerMod));
+
+  return {
+    region,
+    model,
+    liveSyncWindowIct: r.ict,
+    liveSyncWindowClient: r.client,
+    dailyOverlapHours: r.overlap,
+    firstPrototypeDays: protoDays,
+    estimatedDeliveryDays: estDays,
+    weeklyCapacityHours: weeklyHours,
+    employerTaxOverheadUsd: 0,
+    invoicingRails: 'Direct B2B Contract · Deel · Wise · Payoneer · SWIFT USD Wire (W-8BEN Ready)',
+    summaryEn: `${r.overlap}h daily live standup/PR sync (${r.client}) + follow-the-sun async delivery: working vertical slice in ${protoDays} days, full 4-Gate CI/CSP/RLS production release in ~${estDays} days ($0 payroll/tax overhead).`,
+    summaryVi: `Đảm bảo ${r.overlap} giờ họp & review code trực tiếp mỗi ngày (${r.client}): bàn giao bản chạy thật đầu tiên sau ${protoDays} ngày, hoàn tất nghiệm thu 4 cổng CI/CSP/RLS sau ~${estDays} ngày (0₫ chi phí thuế/bảo hiểm phía khách hàng).`,
+  };
+}

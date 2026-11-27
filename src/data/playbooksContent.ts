@@ -1,5 +1,5 @@
 export interface PlaybookNarrative {
-  id: 'adr01' | 'adr02' | 'adr03' | 'adr04' | 'adr05';
+  id: 'adr01' | 'adr02' | 'adr03' | 'adr04' | 'adr05' | 'adr06';
   code: string;
   badge: string;
   titleEn: string;
@@ -212,5 +212,34 @@ await adminDb.rpc("settle_order_idempotent", { p_order_id: order.id, p_tx_id: St
 # Gate 4: Zero-Overflow & OWASP CSP Sweep  -> Playwright 1440px & 390px (ERR=0, OVF=0px, CSP=True)`,
     liveProofLabel: 'Explore All 29 Live Systems on GitHub',
     liveProofUrl: 'https://github.com/tvt987',
+  },
+  {
+    id: 'adr06',
+    code: 'ADR-06',
+    badge: 'Global B2B · Deel / W-8BEN · 4.5–8.5h Overlap · 4-Gate SLA',
+    titleEn: 'Zero-Friction International B2B Contractor Execution & Follow-The-Sun Velocity',
+    titleVi: 'Quy Chuẩn Triển Khai Hợp Đồng B2B Quốc Tế & Tốc Độ Bàn Giao Đa Múi Giờ',
+    problemEn:
+      'International startups and enterprise engineering leaders often hesitate on cross-border hires due to timezone handoff delays, employer-of-record tax friction, and opaque milestone progress without automated test proof.',
+    problemVi:
+      'Các công ty quốc tế khi thuê kỹ sư từ xa thường lo ngại lệch múi giờ làm chậm phản hồi, thủ tục thuế/pháp lý phức tạp và rủi ro chậm tiến độ do thiếu kiểm thử tự động minh bạch.',
+    decisionEn:
+      'Operate as a self-contained B2B Engineering Partner (Deel / Wise / SWIFT USD with W-8BEN, $0 client payroll tax overhead), lock fixed 4.5–8.5h daily live overlap windows across US/EU/APAC, ship a clickable vertical slice within 3–5 days, and gate every milestone payout on 4 deterministic CI checks.',
+    decisionVi:
+      'Vận hành theo chuẩn Đối tác Kỹ thuật B2B độc lập (Deel / Wise / SWIFT USD kèm W-8BEN, 0₫ chi phí thuế/nhân sự cho khách hàng), cố định 4,5–8,5 giờ làm việc trùng múi giờ US/EU/APAC mỗi ngày, dựng nguyên mẫu chạy thật trong 3–5 ngày và nghiệm thu qua 4 cổng CI tự động.',
+    proofMetrics: [
+      { labelEn: 'Daily Live Overlap', labelVi: 'Khung giờ trùng trực tiếp', value: '4.5 – 8.5 h', delta: 'US / EU / APAC Sync' },
+      { labelEn: 'First Vertical Slice', labelVi: 'Bản chạy thật đầu tiên', value: '3 – 5 Days', delta: 'Live HTTPS + OpenAPI' },
+      { labelEn: 'Client Tax Overhead', labelVi: 'Chi phí pháp lý/thuế KH', value: '$0.00', delta: 'B2B / Deel / W-8BEN' },
+    ],
+    codeTitle: 'Contract Milestone Definition-of-Done & Daily Async Handoff Protocol',
+    codeLang: 'markdown',
+    codeSnippet: `## Milestone Acceptance Protocol (Every PR / Deliverable)
+1. Working Live Staging URL + OpenAPI 3.1 / Swagger Contract (shipped within Days 3-5)
+2. Automated Test Proof: xUnit (.NET 8/10) or Pytest (FastAPI) + Vitest UI suite 100% GREEN
+3. Security & Concurrency Baseline: Parameterized SQL/Dapper, PostgreSQL RLS, OWASP CSP, Idempotency-Key
+4. Zero-Friction B2B Settlement: Compliant W-8BEN contractor invoice via Deel, Wise, Payoneer, or SWIFT Wire`,
+    liveProofLabel: 'Download Verified 1-Page Full-Stack CV (PDF)',
+    liveProofUrl: 'https://tvt987.github.io/hyperion-atelier/CV_FullStack_TruongVanTinh_2026-11-28.pdf',
   },
 ];

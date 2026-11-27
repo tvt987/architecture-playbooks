@@ -5,10 +5,13 @@ import {
   evaluateWebhookSecurityCase,
   exportPlaybookAdrMarkdown,
   filterMonorepos,
+  simulateB2BContractDelivery,
   simulateHybridRag,
   simulateVoiceS2SPipeline,
   simulateVoucherConcurrency,
+  type ClientRegion,
   type ConcurrencyStrategy,
+  type EngagementModel,
   type RagCorpus,
   type VoicePipelineMode,
   type WebhookSecurityScenario,
@@ -75,6 +78,11 @@ export const App: React.FC = () => {
   const [stackFilter, setStackFilter] = useState<'ALL' | '.NET 10' | 'Python FastAPI'>('ALL');
   const [repoQuery, setRepoQuery] = useState('');
 
+  // ADR-06 state
+  const [clientRegion, setClientRegion] = useState<ClientRegion>('us_est');
+  const [engModel, setEngModel] = useState<EngagementModel>('milestone_sprint');
+  const [moduleScope, setModuleScope] = useState(3);
+
   const activePlaybook = useMemo(
     () => PLAYBOOKS.find((p) => p.id === activeId) ?? PLAYBOOKS[0],
     [activeId],
@@ -108,6 +116,11 @@ export const App: React.FC = () => {
   const filteredMonorepos = useMemo(
     () => filterMonorepos(stackFilter, repoQuery),
     [stackFilter, repoQuery],
+  );
+
+  const b2bPlan = useMemo(
+    () => simulateB2BContractDelivery(clientRegion, engModel, moduleScope),
+    [clientRegion, engModel, moduleScope],
   );
 
   const handleCopyCode = async () => {
@@ -776,6 +789,117 @@ export const App: React.FC = () => {
                         </p>
                       </div>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {activeId === 'adr06' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {(
+                      [
+                        { id: 'us_est', label: 'US East (EST)' },
+                        { id: 'us_pst', label: 'US West (PST)' },
+                        { id: 'eu_cet', label: 'Europe / UK (CET)' },
+                        { id: 'apac_au_sg', label: 'AU / SG / APAC' },
+                      ] as const
+                    ).map((reg) => (
+                      <button
+                        key={reg.id}
+                        type="button"
+                        onClick={() => setClientRegion(reg.id)}
+                        className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
+                          clientRegion === reg.id
+                            ? 'border-cyan-400 bg-cyan-950/40 text-cyan-200'
+                            : 'border-slate-800 bg-slate-950/60 text-slate-300'
+                        }`}
+                      >
+                        {reg.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {(
+                      [
+                        { id: 'milestone_sprint', label: 'Fixed Milestone Sprint' },
+                        { id: 'dedicated_retainer', label: 'Dedicated B2B (40h/wk)' },
+                        { id: 'fractional_advisory', label: 'Fractional AI/Arch (20h/wk)' },
+                      ] as const
+                    ).map((em) => (
+                      <button
+                        key={em.id}
+                        type="button"
+                        onClick={() => setEngModel(em.id)}
+                        className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
+                          engModel === em.id
+                            ? 'border-emerald-400 bg-emerald-950/35 text-emerald-200'
+                            : 'border-slate-800 bg-slate-950/60 text-slate-300'
+                        }`}
+                      >
+                        {em.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <label className="block">
+                    <span className="flex justify-between text-xs text-slate-300">
+                      <span>
+                        {lang === 'en'
+                          ? 'Target Production Modules / Microservices'
+                          : 'Số phân hệ / Microservices cần triển khai'}
+                      </span>
+                      <span className="font-mono font-bold text-cyan-300">{moduleScope} modules</span>
+                    </span>
+                    <input
+                      type="range"
+                      min={1}
+                      max={8}
+                      step={1}
+                      value={moduleScope}
+                      onChange={(e) => setModuleScope(Number(e.target.value))}
+                      className="mt-2 w-full"
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <div className="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+                      <div className="text-[11px] text-slate-400">Live Overlap</div>
+                      <div className="font-mono text-base font-bold text-emerald-300">
+                        {b2bPlan.dailyOverlapHours}h / day
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+                      <div className="text-[11px] text-slate-400">1st Prototype</div>
+                      <div className="font-mono text-base font-bold text-cyan-300">
+                        Day {b2bPlan.firstPrototypeDays}
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+                      <div className="text-[11px] text-slate-400">Prod Release</div>
+                      <div className="font-mono text-base font-bold text-purple-300">
+                        ~{b2bPlan.estimatedDeliveryDays} Days
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+                      <div className="text-[11px] text-slate-400">Capacity</div>
+                      <div className="font-mono text-base font-bold text-amber-300">
+                        {b2bPlan.weeklyCapacityHours}h / wk
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 text-xs">
+                    <div className="flex flex-wrap justify-between gap-2 font-mono text-[11px] text-cyan-300">
+                      <span>Client Window: {b2bPlan.liveSyncWindowClient}</span>
+                      <span>VN Window: {b2bPlan.liveSyncWindowIct}</span>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-slate-300">
+                      {lang === 'en' ? b2bPlan.summaryEn : b2bPlan.summaryVi}
+                    </p>
+                    <div className="mt-2 font-mono text-[11px] text-emerald-300">
+                      Rails: {b2bPlan.invoicingRails}
+                    </div>
                   </div>
                 </div>
               )}

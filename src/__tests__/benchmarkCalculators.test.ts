@@ -8,6 +8,7 @@ import {
   filterMonorepos,
   MONOREPO_CATALOGUE,
   reciprocalRankScore,
+  simulateB2BContractDelivery,
   simulateHybridRag,
   simulateVoiceS2SPipeline,
   simulateVoucherConcurrency,
@@ -216,8 +217,8 @@ describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
     expect(mdVi).toContain('Trương Văn Tình');
   });
 
-  it('exposes complete bilingual narratives and code listings across all 5 ADRs', () => {
-    expect(PLAYBOOKS).toHaveLength(5);
+  it('exposes complete bilingual narratives and code listings across all 6 ADRs', () => {
+    expect(PLAYBOOKS).toHaveLength(6);
     for (const pb of PLAYBOOKS) {
       expect(pb.titleEn.length).toBeGreaterThan(15);
       expect(pb.titleVi.length).toBeGreaterThan(15);
@@ -226,7 +227,7 @@ describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
     }
   });
 
-  it('enforces valid HTTPS proof URLs across all 5 ADRs', () => {
+  it('enforces valid HTTPS proof URLs across all 6 ADRs', () => {
     for (const pb of PLAYBOOKS) {
       expect(pb.liveProofUrl).toMatch(/^https:\/\//);
     }
@@ -236,5 +237,49 @@ describe('ADR-05 Full-Stack Monorepo Catalogue & Ecosystem Integrity', () => {
     expect(ECOSYSTEM_METRICS.retailStoresProduction).toBe(700);
     expect(ECOSYSTEM_METRICS.liveWebApps).toBe(29);
     expect(ECOSYSTEM_METRICS.proTools).toBe(10);
+  });
+});
+
+describe('ADR-06 Global B2B Delivery & Timezone Overlap Simulator', () => {
+  it('guarantees >= 4.5 hours daily live overlap across US EST, US PST, EU CET, and APAC', () => {
+    for (const reg of ['us_est', 'us_pst', 'eu_cet', 'apac_au_sg'] as const) {
+      const plan = simulateB2BContractDelivery(reg, 'milestone_sprint', 3);
+      expect(plan.dailyOverlapHours).toBeGreaterThanOrEqual(4.5);
+      expect(plan.employerTaxOverheadUsd).toBe(0);
+    }
+  });
+
+  it('provides 8.0+ hours near-full-day overlap for Europe CET and APAC clients', () => {
+    expect(simulateB2BContractDelivery('eu_cet', 'dedicated_retainer', 4).dailyOverlapHours).toBeGreaterThanOrEqual(8.0);
+    expect(simulateB2BContractDelivery('apac_au_sg', 'dedicated_retainer', 4).dailyOverlapHours).toBeGreaterThanOrEqual(8.0);
+  });
+
+  it('delivers first clickable vertical slice within 3-5 days across all engagement models', () => {
+    for (const m of ['milestone_sprint', 'dedicated_retainer', 'fractional_advisory'] as const) {
+      const p = simulateB2BContractDelivery('us_est', m, 4);
+      expect(p.firstPrototypeDays).toBeGreaterThanOrEqual(3);
+      expect(p.firstPrototypeDays).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('scales estimated production delivery days monotonically with module count', () => {
+    const small = simulateB2BContractDelivery('us_pst', 'milestone_sprint', 1);
+    const large = simulateB2BContractDelivery('us_pst', 'milestone_sprint', 6);
+    expect(large.estimatedDeliveryDays).toBeGreaterThan(small.estimatedDeliveryDays);
+  });
+
+  it('clamps out-of-bounds module counts safely between 1 and 8', () => {
+    const minP = simulateB2BContractDelivery('eu_cet', 'dedicated_retainer', -5);
+    const oneP = simulateB2BContractDelivery('eu_cet', 'dedicated_retainer', 1);
+    const maxP = simulateB2BContractDelivery('eu_cet', 'dedicated_retainer', 99);
+    const eightP = simulateB2BContractDelivery('eu_cet', 'dedicated_retainer', 8);
+    expect(minP.estimatedDeliveryDays).toBe(oneP.estimatedDeliveryDays);
+    expect(maxP.estimatedDeliveryDays).toBe(eightP.estimatedDeliveryDays);
+  });
+
+  it('maps weekly capacity hours accurately by engagement model (40h / 35h / 20h)', () => {
+    expect(simulateB2BContractDelivery('us_est', 'dedicated_retainer', 3).weeklyCapacityHours).toBe(40);
+    expect(simulateB2BContractDelivery('us_est', 'milestone_sprint', 3).weeklyCapacityHours).toBe(35);
+    expect(simulateB2BContractDelivery('us_est', 'fractional_advisory', 3).weeklyCapacityHours).toBe(20);
   });
 });
