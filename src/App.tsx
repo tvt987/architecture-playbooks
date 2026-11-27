@@ -51,6 +51,7 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<'en' | 'vi'>('en');
   const [activeId, setActiveId] = useState<PlaybookNarrative['id']>('adr01');
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
 
   // ADR-01 state
   const [targetRps, setTargetRps] = useState(5000);
@@ -144,6 +145,25 @@ export const App: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  const handleCopyCtoBrief = async () => {
+    const brief = [
+      'CANDIDATE TECHNICAL SCORECARD — TRUONG VAN TINH',
+      '• Role: Full-Stack .NET 8/10, React 19 & Applied AI Engineer (3+ YOE commercial SWE since Sep 2023; Con Cung 700+ retail stores; FPT Software; B.S. IT at UIT VNU-HCM)',
+      '• High-Concurrency Backend: 5,000+ RPS C#/.NET 8-10 + Dapper + Redis SHA1 Lua + SQL ROWVERSION CAS (p99 cut 800ms -> 36-45ms, .NET 10 P50 1.26ms, 0.00% double-spend)',
+      '• Applied AI & Security: Python 3.12 FastAPI, Okapi BM25 + Qdrant RRF Hybrid RAG (MRR 100%), MCP/A2A DAGs (-52.2% token spend), 862ms WebSocket S2S Voice, 6-table PostgreSQL RLS (0 SAST findings)',
+      `• Public Proof-of-Work: ${ECOSYSTEM_METRICS.liveWebApps} Live Web Apps · ${ECOSYSTEM_METRICS.fullStackMonorepos} Full-Stack Monorepos (18 .NET 10 + 8 FastAPI) · ${ECOSYSTEM_METRICS.proTools} Pro Tools · ${ECOSYSTEM_METRICS.grandTotalAutomatedTests.toLocaleString()} Automated CI Tests (41/41 GitHub Repos Green)`,
+      '• Live Interactive ADRs: https://tvt987.github.io/architecture-playbooks/ | Portfolio: https://tvt987.github.io/ | GitHub: https://github.com/tvt987',
+      '• Remote B2B Readiness: Immediate start · 4.5-8.5h daily US/EU/APAC overlap · B2B Invoice / Deel / Wise ($0 tax/payroll overhead) · tinhkun102@gmail.com',
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(brief);
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2000);
+    } catch {
+      setCopiedBrief(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#070A0F] text-slate-100">
       {/* Top Blueprint Bar */}
@@ -177,6 +197,19 @@ export const App: React.FC = () => {
               className=" cursor-pointer rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs font-semibold text-cyan-300 transition hover:border-cyan-400/60"
             >
               {lang === 'en' ? 'EN / Tiếng Việt' : 'VI / English'}
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyCtoBrief}
+              className="cursor-pointer rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+            >
+              {copiedBrief
+                ? lang === 'en'
+                  ? '✓ Copied CTO Scorecard'
+                  : '✓ Đã chép Tóm tắt CTO'
+                : lang === 'en'
+                  ? 'Copy CTO Scorecard'
+                  : 'Chép Tóm Tắt CTO'}
             </button>
             <button
               type="button"
@@ -265,7 +298,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* ADR Selector Tabs */}
-        <nav aria-label="Architecture Playbooks" className="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <nav aria-label="Architecture Playbooks" className="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
           {PLAYBOOKS.map((pb) => {
             const selected = pb.id === activeId;
             return (
