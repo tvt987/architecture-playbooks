@@ -312,9 +312,11 @@ export const App: React.FC = () => {
                     : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-xs">
-                  <span className={selected ? 'font-bold text-cyan-300' : 'text-slate-400'}>{pb.code}</span>
-                  <span className="truncate pl-2 text-[10px] text-slate-500">{pb.badge.split('·')[0]}</span>
+                <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                  <span className={`shrink-0 whitespace-nowrap ${selected ? 'font-bold text-cyan-300' : 'text-slate-400'}`}>
+                    {pb.code}
+                  </span>
+                  <span className="truncate text-[10px] text-slate-500">{pb.badge.split('·')[0]}</span>
                 </div>
                 <div className="mt-1.5 line-clamp-2 text-xs font-semibold text-slate-100">
                   {lang === 'en' ? pb.titleEn : pb.titleVi}
